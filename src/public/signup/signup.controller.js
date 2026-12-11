@@ -9,8 +9,14 @@
 
     controller.submit = () => {
       if (!controller.invalidMenuItem) {
-        UserPreferenceService.setUserPreferences(controller.user);
-        controller.saved = true;
+        UserPreferenceService.setUserPreferences(controller.user)
+          .then(() => {
+            controller.saved = true;
+          })
+          .catch(() => {
+            controller.saved = false;
+            controller.invalidMenuItem = true;
+          });
       } else controller.saved = false;
     };
 

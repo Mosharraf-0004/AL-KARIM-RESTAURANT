@@ -73,14 +73,14 @@
           </div>
 
           <div class="form-group">
-            <label for="phone">Phone Number</label>
+            <label for="phone">Indian Mobile Number</label>
             <input
-              type="text"
-              pattern="(\d{3})-(\d{3})-(\d{4})"
+              type="tel"
+              pattern="^(\+91[\-\s]?)?[6-9]\d{9}$"
               class="form-control"
               id="phone"
               name="phone"
-              placeholder="Phone Number"
+              placeholder="e.g. 9830012345 or +91 98300 12345"
               ng-model="signupCtrl.user.phone"
               required
             />
@@ -88,25 +88,25 @@
               class="input-error"
               ng-if="form.phone.$touched && (form.phone.$error.minlength || form.phone.$error.required)"
             >
-              Phone number is required
+              Mobile number is required
             </p>
             <p
               class="input-error"
               ng-if="form.phone.$touched && !form.phone.$error.required && form.phone.$invalid"
             >
-              Phone must be in the format ###-###-####.
+              Enter a valid 10-digit Indian mobile number (starting with 6-9).
             </p>
           </div>
 
           <div class="form-group">
-            <label for="favDish">Favorite Dish (Menu Number)</label>
+            <label for="favDish">Favorite Dish (Menu Code, e.g. BR1, MC1, TK1)</label>
             <input
               type="text"
               class="form-control"
               id="favDish"
               name="favDish"
               required
-              placeholder="Favorite Dish (Menu Number)"
+              placeholder="e.g. BR1"
               ng-model="signupCtrl.user.favDish"
               ng-blur="signupCtrl.checkMenuItem(signupCtrl.user.favDish)"
             />

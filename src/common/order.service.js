@@ -3,8 +3,8 @@
 
   angular.module("common").service("OrderService", OrderService);
 
-  OrderService.$inject = ["$rootScope"];
-  function OrderService($rootScope) {
+  OrderService.$inject = ["$rootScope", "$http"];
+  function OrderService($rootScope, $http) {
     var service = this;
     var STORAGE_KEY = "alkarim_restaurant_order";
 
@@ -14,9 +14,7 @@
         if (saved) {
           return JSON.parse(saved);
         }
-      } catch (e) {
-        // Fallback if localStorage is inaccessible
-      }
+      } catch (e) {}
       return [];
     }
 
@@ -37,12 +35,12 @@
 
     var orderItems = loadOrder();
 
-    // Initialize rootScope values
     $rootScope.orderTotalCount = 0;
     $rootScope.orderTotalAmount = 0;
     for (var i = 0; i < orderItems.length; i++) {
       $rootScope.orderTotalCount += orderItems[i].quantity;
-      $rootScope.orderTotalAmount += orderItems[i].quantity * (orderItems[i].price || 0);
+      $rootScope.orderTotalAmount +=
+        orderItems[i].quantity * (orderItems[i].price || 0);
     }
 
     service.getItems = function () {
@@ -53,7 +51,10 @@
       if (!shortName) return 0;
       var upper = shortName.toUpperCase();
       for (var i = 0; i < orderItems.length; i++) {
-        if (orderItems[i].short_name && orderItems[i].short_name.toUpperCase() === upper) {
+        if (
+          orderItems[i].short_name &&
+          orderItems[i].short_name.toUpperCase() === upper
+        ) {
           return orderItems[i].quantity;
         }
       }
@@ -66,7 +67,10 @@
       var found = false;
 
       for (var i = 0; i < orderItems.length; i++) {
-        if (orderItems[i].short_name && orderItems[i].short_name.toUpperCase() === upper) {
+        if (
+          orderItems[i].short_name &&
+          orderItems[i].short_name.toUpperCase() === upper
+        ) {
           orderItems[i].quantity++;
           found = true;
           break;
@@ -76,8 +80,8 @@
       if (!found) {
         var price = Number(menuItem.price_large || menuItem.price_small || 150);
         var portion = menuItem.price_large
-          ? (menuItem.large_portion_name || "Large")
-          : (menuItem.small_portion_name || "Small");
+          ? menuItem.large_portion_name || "Per Plate"
+          : menuItem.small_portion_name || "Half Plate";
         orderItems.push({
           short_name: menuItem.short_name,
           name: menuItem.name,
@@ -96,7 +100,10 @@
       var upper = menuItem.short_name.toUpperCase();
 
       for (var i = 0; i < orderItems.length; i++) {
-        if (orderItems[i].short_name && orderItems[i].short_name.toUpperCase() === upper) {
+        if (
+          orderItems[i].short_name &&
+          orderItems[i].short_name.toUpperCase() === upper
+        ) {
           orderItems[i].quantity--;
           if (orderItems[i].quantity <= 0) {
             orderItems.splice(i, 1);
@@ -112,7 +119,10 @@
       if (!shortName) return;
       var upper = shortName.toUpperCase();
       for (var i = 0; i < orderItems.length; i++) {
-        if (orderItems[i].short_name && orderItems[i].short_name.toUpperCase() === upper) {
+        if (
+          orderItems[i].short_name &&
+          orderItems[i].short_name.toUpperCase() === upper
+        ) {
           orderItems.splice(i, 1);
           break;
         }
@@ -123,6 +133,18 @@
     service.clearOrder = function () {
       orderItems = [];
       saveOrder(orderItems);
+    };
+
+    service.recordPlacedOrder = function (orderRecord) {
+      return $http.post("/api/orders", orderRecord).then(function (response) {
+        return response.data;
+      });
+    };
+
+    service.getOrderHistory = function () {
+      return $http.get("/api/orders").then(function (response) {
+        return response.data;
+      });
     };
 
     service.getTotalCount = function () {
@@ -142,4 +164,3 @@
     };
   }
 })();
-

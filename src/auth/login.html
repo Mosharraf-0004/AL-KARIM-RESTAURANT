@@ -1,0 +1,238 @@
+<div class="login-gate-wrapper">
+  <div class="login-gate-card">
+    <div class="login-brand-header text-center">
+      <img
+        src="images/restaurant-logo_large.png"
+        alt="Al Karim Restaurant Logo"
+        class="login-logo"
+      />
+      <h1>Al Karim Restaurant</h1>
+      <p class="login-location">
+        <span class="glyphicon glyphicon-map-marker"></span>
+        Clock Tower, Lake Town, Sreebhumi Road, Kolkata - 700048
+      </p>
+      <p class="login-subtext">
+        Authentic Indian &amp; Kolkata Mughlai Cuisine &bull; Sign in to continue
+      </p>
+    </div>
+
+    <!-- Mode Switcher: User Login (Default) & Admin Login (Side Option) -->
+    <div class="login-mode-tabs" role="tablist">
+      <button
+        type="button"
+        class="login-tab-btn"
+        ng-class="{'active': loginCtrl.activeTab === 'user'}"
+        ng-click="loginCtrl.selectTab('user')"
+      >
+        <span class="glyphicon glyphicon-user"></span> User Login
+      </button>
+      <button
+        type="button"
+        class="login-tab-btn"
+        ng-class="{'active': loginCtrl.activeTab === 'admin'}"
+        ng-click="loginCtrl.selectTab('admin')"
+      >
+        <span class="glyphicon glyphicon-lock"></span> Admin Login
+      </button>
+    </div>
+
+    <div class="alert alert-danger login-alert" ng-if="loginCtrl.errorMessage">
+      <span class="glyphicon glyphicon-exclamation-sign"></span>
+      {{loginCtrl.errorMessage}}
+    </div>
+
+    <!-- DEFAULT: USER LOGIN / REGISTER -->
+    <div ng-if="loginCtrl.activeTab === 'user'">
+      <form
+        name="userLoginForm"
+        ng-if="!loginCtrl.isRegisterMode"
+        ng-submit="loginCtrl.submitUserLogin()"
+        novalidate
+      >
+        <div class="form-group">
+          <label for="userIdentifier">Email or 10-Digit Mobile Number</label>
+          <input
+            type="text"
+            id="userIdentifier"
+            class="form-control input-lg"
+            placeholder="e.g. user@alkarim.in or 9830012345"
+            ng-model="loginCtrl.userForm.identifier"
+            required
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="userPassword">Password</label>
+          <input
+            type="password"
+            id="userPassword"
+            class="form-control input-lg"
+            placeholder="Enter password"
+            ng-model="loginCtrl.userForm.password"
+            required
+          />
+        </div>
+
+        <button
+          type="submit"
+          class="btn btn-login-primary btn-lg btn-block"
+          ng-disabled="userLoginForm.$invalid"
+        >
+          <span class="glyphicon glyphicon-log-in"></span> Enter Restaurant
+        </button>
+
+        <div class="login-helper-row">
+          <button
+            type="button"
+            class="btn btn-link btn-sm"
+            ng-click="loginCtrl.fillDemoUser()"
+          >
+            Use Demo User (user@alkarim.in / user123)
+          </button>
+          <button
+            type="button"
+            class="btn btn-link btn-sm"
+            ng-click="loginCtrl.toggleRegisterMode()"
+          >
+            New Customer? Register
+          </button>
+        </div>
+      </form>
+
+      <!-- User Registration -->
+      <form
+        name="userRegForm"
+        ng-if="loginCtrl.isRegisterMode"
+        ng-submit="loginCtrl.submitUserRegister()"
+        novalidate
+      >
+        <div class="form-group">
+          <label for="regName">Full Name *</label>
+          <input
+            type="text"
+            id="regName"
+            class="form-control"
+            placeholder="e.g. Sourav Das"
+            ng-model="loginCtrl.registerForm.name"
+            required
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="regPhone">Indian Mobile Number (10 digits) *</label>
+          <input
+            type="tel"
+            id="regPhone"
+            class="form-control"
+            placeholder="e.g. 9830012345"
+            ng-model="loginCtrl.registerForm.phone"
+            pattern="^(\+91[\-\s]?)?[6-9]\d{9}$"
+            required
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="regEmail">Email Address *</label>
+          <input
+            type="email"
+            id="regEmail"
+            class="form-control"
+            placeholder="e.g. sourav@example.com"
+            ng-model="loginCtrl.registerForm.email"
+            required
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="regPassword">Password (min 4 characters) *</label>
+          <input
+            type="password"
+            id="regPassword"
+            class="form-control"
+            placeholder="Create password"
+            ng-model="loginCtrl.registerForm.password"
+            minlength="4"
+            required
+          />
+        </div>
+
+        <button
+          type="submit"
+          class="btn btn-login-primary btn-lg btn-block"
+          ng-disabled="userRegForm.$invalid"
+        >
+          Create Account &amp; Enter
+        </button>
+
+        <div class="login-helper-row text-center">
+          <button
+            type="button"
+            class="btn btn-link btn-sm"
+            ng-click="loginCtrl.toggleRegisterMode()"
+          >
+            Already have an account? Back to User Login
+          </button>
+        </div>
+      </form>
+    </div>
+
+    <!-- SIDE OPTION: ADMIN LOGIN -->
+    <div ng-if="loginCtrl.activeTab === 'admin'">
+      <form
+        name="adminLoginForm"
+        ng-submit="loginCtrl.submitAdminLogin()"
+        novalidate
+      >
+        <div class="form-group">
+          <label for="adminIdentifier">Admin ID or Email</label>
+          <input
+            type="text"
+            id="adminIdentifier"
+            class="form-control input-lg"
+            placeholder="e.g. admin@alkarim.in"
+            ng-model="loginCtrl.adminForm.identifier"
+            required
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="adminPassword">Admin Password</label>
+          <input
+            type="password"
+            id="adminPassword"
+            class="form-control input-lg"
+            placeholder="Enter admin password"
+            ng-model="loginCtrl.adminForm.password"
+            required
+          />
+        </div>
+
+        <button
+          type="submit"
+          class="btn btn-login-admin btn-lg btn-block"
+          ng-disabled="adminLoginForm.$invalid"
+        >
+          <span class="glyphicon glyphicon-cog"></span> Sign In as Admin
+        </button>
+
+        <div class="login-helper-row">
+          <button
+            type="button"
+            class="btn btn-link btn-sm"
+            ng-click="loginCtrl.fillDemoAdmin()"
+          >
+            Use Demo Admin (admin@alkarim.in / admin123)
+          </button>
+        </div>
+      </form>
+    </div>
+
+    <div class="login-footer-note text-center">
+      <span>
+        <span class="glyphicon glyphicon-earphone"></span> +91 82103 59000
+      </span>
+      &bull;
+      <span>Kolkata, West Bengal</span>
+    </div>
+  </div>
+</div>

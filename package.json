@@ -2,13 +2,21 @@
   "name": "angularjs-restaurant-website",
   "version": "1.0.0",
   "description": "Al Karim Restaurant Website",
-  "main": "index.html",
+  "main": "server/index.js",
   "scripts": {
-    "dev": "live-server --port=3000 --open=/ --ignore=node_modules",
-    "start": "live-server --port=3000 --open=/ --ignore=node_modules",
-    "serve": "live-server --port=3000 --open=/ --ignore=node_modules"
+    "dev": "node --watch server/index.js",
+    "start": "node server/index.js",
+    "serve": "node server/index.js"
   },
   "devDependencies": {
     "live-server": "^1.2.2"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "cors": "^2.8.6",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "jsonwebtoken": "^9.0.3",
+    "mongoose": "^9.13.4"
   }
 }

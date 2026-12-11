@@ -4,7 +4,7 @@
       <div class="menu-item-photo">
         <div class="menu-item-code">{{$ctrl.menuItem.short_name}}</div>
 
-        <!-- Food App / Zepto Style Add & Stepper Control in Top-Right Corner -->
+        <!-- Add & Stepper Control -->
         <div class="dish-add-wrapper">
           <button
             type="button"
@@ -41,17 +41,20 @@
           class="img-responsive"
           width="250"
           height="150"
-          ng-src="{{$ctrl.basePath}}/images/{{$ctrl.menuItem.short_name}}.jpg"
+          ng-src="{{$ctrl.menuItem.image || 'images/menu-tile.jpg'}}"
           alt="{{$ctrl.menuItem.name}}"
-          onerror="this.closest('.menu-item-tile').style.display='none'"
         />
       </div>
       <div class="menu-item-price">
-        {{$ctrl.menuItem.price_small | currency:"₹"}}<span>
-          {{$ctrl.menuItem.small_portion_name}}</span
-        >
-        {{$ctrl.menuItem.price_large | currency:"₹"}}
-        <span>{{$ctrl.menuItem.large_portion_name}}</span>
+        <span class="price-part" ng-if="$ctrl.menuItem.price_small">
+          {{$ctrl.menuItem.price_small | currency:"₹":0}}
+          <span class="portion-label">{{$ctrl.menuItem.small_portion_name}}</span>
+          <span class="portion-sep"> | </span>
+        </span>
+        <span class="price-part" ng-if="$ctrl.menuItem.price_large">
+          {{$ctrl.menuItem.price_large | currency:"₹":0}}
+          <span class="portion-label">{{$ctrl.menuItem.large_portion_name}}</span>
+        </span>
       </div>
     </div>
     <div class="menu-item-description col-sm-7">

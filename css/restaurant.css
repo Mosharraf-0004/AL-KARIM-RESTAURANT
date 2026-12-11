@@ -18,7 +18,10 @@ body {
 }
 
 #logo-img {
-  background: url("../images/restaurant-logo_large.png") no-repeat;
+  background: url("../images/restaurant-logo_large.png") no-repeat center center;
+  background-size: cover;
+  border-radius: 50%;
+  border: 2px solid #c89b3c;
   width: 150px;
   height: 150px;
   margin: 10px 15px 10px 0;
@@ -46,16 +49,17 @@ body {
   text-decoration: none;
 }
 
-.navbar-brand p {
-  /* Kosher cert */
-  color: #000;
+.navbar-brand p.halal-badge {
+  /* Halal certification badge */
+  color: #f4d6a0;
   text-transform: uppercase;
-  font-size: 0.7em;
-  margin-top: 15px;
+  font-size: 0.78em;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  margin-top: 12px;
 }
 
 .navbar-brand p span {
-  /* Star-K */
   vertical-align: middle;
 }
 
@@ -154,7 +158,8 @@ a[ui-sref="admin.auth"] {
 @media (min-width: 992px) and (max-width: 1199px) {
   /* Header */
   #logo-img {
-    background: url("../images/restaurant-logo_medium.png") no-repeat;
+    background: url("../images/restaurant-logo_medium.png") no-repeat center center;
+    background-size: cover;
     width: 100px;
     height: 100px;
     margin: 5px 5px 5px 0;
@@ -178,15 +183,9 @@ a[ui-sref="admin.auth"] {
     /* 1vw = 1% of viewport width */
   }
 
-  .navbar-brand p {
-    /* Kosher cert */
-    font-size: 0.6em;
-    margin-top: 12px;
-  }
-
-  .navbar-brand p img {
-    /* Star-K */
-    height: 20px;
+  .navbar-brand p.halal-badge {
+    font-size: 0.65em;
+    margin-top: 10px;
   }
 
   #collapsable-nav a {
@@ -537,4 +536,200 @@ a[ui-sref="admin.auth"] {
   font-size: 70px;
   color: #557c3e;
   margin-bottom: 15px;
+}
+
+
+/* ==========================================================
+   FIRST-PAGE LOGIN GATE (User Default & Admin Side Option)
+   ========================================================== */
+.login-gate-wrapper {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 25px 15px;
+  background: linear-gradient(135deg, #0d201b 0%, #114b3b 45%, #1d6b4e 100%);
+}
+
+.login-gate-card {
+  width: 100%;
+  max-width: 470px;
+  background: #fffdf8;
+  border-radius: 14px;
+  border: 2px solid #c89b3c;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+  padding: 30px 28px 24px;
+}
+
+.login-brand-header .login-logo {
+  width: 82px;
+  height: 82px;
+  border-radius: 50%;
+  border: 2px solid #c89b3c;
+  object-fit: cover;
+  margin-bottom: 10px;
+}
+
+.login-brand-header h1 {
+  font-family: "Lora", serif;
+  color: #114b3b;
+  font-size: 26px;
+  font-weight: 700;
+  margin: 4px 0 6px;
+  text-transform: uppercase;
+}
+
+.login-location {
+  color: #7c5812;
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.login-subtext {
+  color: #555;
+  font-size: 13px;
+  margin-bottom: 20px;
+}
+
+.login-mode-tabs {
+  display: flex;
+  background: #efe7d6;
+  border-radius: 10px;
+  padding: 5px;
+  gap: 6px;
+  margin-bottom: 20px;
+}
+
+.login-tab-btn {
+  flex: 1;
+  border: none;
+  background: transparent;
+  color: #3a4a44;
+  font-weight: 700;
+  font-size: 14px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.login-tab-btn.active {
+  background: #114b3b;
+  color: #fff7e8;
+  box-shadow: 0 2px 8px rgba(17, 75, 59, 0.35);
+}
+
+.login-tab-btn:hover:not(.active) {
+  background: rgba(17, 75, 59, 0.08);
+}
+
+.login-gate-card .form-group label {
+  color: #1d352e;
+  font-weight: 600;
+  font-size: 13px;
+}
+
+.btn-login-primary {
+  background: #114b3b;
+  color: #fff;
+  border: none;
+  font-weight: 700;
+  border-radius: 8px;
+  margin-top: 8px;
+}
+
+.btn-login-primary:hover,
+.btn-login-primary:focus {
+  background: #0d3a2d;
+  color: #fff;
+}
+
+.btn-login-admin {
+  background: #c89b3c;
+  color: #112d25;
+  border: none;
+  font-weight: 700;
+  border-radius: 8px;
+  margin-top: 8px;
+}
+
+.btn-login-admin:hover,
+.btn-login-admin:focus {
+  background: #b5892d;
+  color: #112d25;
+}
+
+.login-helper-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-top: 10px;
+}
+
+.login-helper-row .btn-link {
+  color: #114b3b;
+  font-weight: 600;
+  padding-left: 0;
+  padding-right: 0;
+}
+
+.login-alert {
+  padding: 10px 12px;
+  font-size: 13px;
+  margin-bottom: 15px;
+}
+
+.login-footer-note {
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px solid #eadfc7;
+  font-size: 12px;
+  color: #666;
+}
+
+/* ==========================================================
+   ADMIN DASHBOARD
+   ========================================================== */
+.admin-dashboard-container {
+  padding-top: 20px;
+  padding-bottom: 60px;
+}
+
+.admin-header-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 20px;
+  padding-bottom: 14px;
+  border-bottom: 2px solid #d9ccb0;
+}
+
+.admin-header-bar h2 {
+  margin: 0 0 4px;
+  color: #114b3b;
+  font-weight: 700;
+}
+
+.admin-order-item {
+  padding: 10px 0;
+  border-bottom: 1px solid #eee;
+}
+
+.admin-order-item:last-child {
+  border-bottom: none;
+}
+
+.admin-menu-table th {
+  color: #114b3b;
+  font-weight: 700;
+}
+
+#nav-list a:hover,
+#nav-list a:focus {
+  background: rgba(255, 255, 255, 0.14);
+  color: #fff;
 }

@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Al Karim Restaurant</title>
+    <title>Al Karim Restaurant | Kolkata</title>
     <link
       href="https://fonts.googleapis.com/css?family=Oxygen:400,300,700"
       rel="stylesheet"
@@ -16,7 +16,7 @@
       type="text/css"
     />
     <link rel="stylesheet" href="css/bootstrap.min.css" />
-    <link rel="stylesheet" href="css/restaurant.css?v=3" />
+    <link rel="stylesheet" href="css/restaurant.css?v=4" />
     <link rel="stylesheet" href="css/common.css" />
   </head>
 
@@ -24,21 +24,22 @@
     <!-- Fixed position loading indicator -->
     <loading class="loading-indicator"></loading>
 
-    <header>
+    <!-- Header only shown after successful login -->
+    <header ng-if="$root.isAuthenticated">
       <nav id="header-nav" class="navbar navbar-default">
         <div class="container">
           <div class="navbar-header">
-            <a href="index.html" class="pull-left visible-md visible-lg">
-              <div id="logo-img" alt="Logo image"></div>
+            <a ui-sref="public.home" class="pull-left visible-md visible-lg">
+              <div id="logo-img" alt="Al Karim Restaurant Logo"></div>
             </a>
 
             <div class="navbar-brand">
-              <a href="index.html">
+              <a ui-sref="public.home">
                 <h1>Al Karim Restaurant</h1>
               </a>
-              <p>
-                <img src="images/star-k-logo.png" alt="Halal certification" />
-                <span>Halal Certified</span>
+              <p class="halal-badge">
+                <span class="glyphicon glyphicon-ok-circle"></span>
+                <span>Halal Certified &bull; Kolkata</span>
               </p>
             </div>
 
@@ -60,7 +61,7 @@
           <div id="collapsable-nav" class="collapse navbar-collapse">
             <ul id="nav-list" class="nav navbar-nav navbar-right">
               <li id="navHomeButton" class="visible-xs">
-                <a href="index.html">
+                <a ui-sref="public.home">
                   <span class="glyphicon glyphicon-home"></span> Home</a
                 >
               </li>
@@ -81,21 +82,27 @@
                   <br class="hidden-xs" />Order</a
                 >
               </li>
-              <li ui-sref-active="active">
+              <li ui-sref-active="active" ng-if="!$root.isAdmin">
                 <a ui-sref="public.info">
                   <span class="glyphicon glyphicon-info-sign"></span
                   ><br class="hidden-xs" />My Info</a
                 >
               </li>
-              <li ui-sref-active="active">
-                <a ui-sref="public.signup">
-                  <span class="glyphicon glyphicon-certificate"></span
-                  ><br class="hidden-xs" />Sign Up</a
+              <li ui-sref-active="active" ng-if="$root.isAdmin">
+                <a ui-sref="admin.dashboard">
+                  <span class="glyphicon glyphicon-cog"></span
+                  ><br class="hidden-xs" />Admin</a
                 >
               </li>
               <li id="phone" class="hidden-xs">
-                <a href="tel:821-035-900"> <span>821-035-900</span></a>
-                <div>* We Deliver</div>
+                <a href="tel:+918210359000"> <span>+91 82103 59000</span></a>
+                <div>* Kolkata Delivery</div>
+              </li>
+              <li class="nav-logout-item">
+                <a href="" ng-click="$root.logout()" title="Sign out">
+                  <span class="glyphicon glyphicon-log-out"></span
+                  ><br class="hidden-xs" />Logout</a
+                >
               </li>
             </ul>
             <!-- #nav-list -->
@@ -107,13 +114,15 @@
       <!-- #header-nav -->
     </header>
 
-    <div id="call-btn" class="visible-xs">
-      <a class="btn" href="tel:821-035-900">
+    <div id="call-btn" class="visible-xs" ng-if="$root.isAuthenticated">
+      <a class="btn" href="tel:+918210359000">
         <span class="glyphicon glyphicon-earphone"></span>
-        821-035-900
+        +91 82103 59000
       </a>
     </div>
-    <div id="xs-deliver" class="text-center visible-xs">* We Deliver</div>
+    <div id="xs-deliver" class="text-center visible-xs" ng-if="$root.isAuthenticated">
+      * Kolkata Home Delivery
+    </div>
 
     <ui-view>
       <div class="text-center initial-loading">
@@ -121,13 +130,16 @@
       </div>
     </ui-view>
 
-    <!-- Floating Zepto/Food App Order Bar (Visible when dishes added) -->
-    <div class="floating-order-bar" ng-if="$root.orderTotalCount > 0">
+    <!-- Floating Quick Order Bar (Visible only when authenticated & dishes added) -->
+    <div
+      class="floating-order-bar"
+      ng-if="$root.isAuthenticated && $root.orderTotalCount > 0"
+    >
       <div class="floating-order-content">
         <div class="floating-order-info">
           <span class="glyphicon glyphicon-shopping-cart"></span>
           <strong>{{$root.orderTotalCount}} item(s)</strong> added |
-          <strong>{{$root.orderTotalAmount | currency:"₹"}}</strong>
+          <strong>{{$root.orderTotalAmount | currency:"₹":0}}</strong>
         </div>
         <a ui-sref="public.order" class="btn-view-order">
           View Order &amp; Checkout &rarr;
@@ -135,40 +147,42 @@
       </div>
     </div>
 
-    <footer class="panel-footer">
+    <footer class="panel-footer" ng-if="$root.isAuthenticated">
       <div class="container">
         <div class="row">
           <section id="hours" class="col-sm-4">
             <span>Hours:</span><br />
-            Mon-Thu: 9:00am - 9:00pm<br />
-            Fri: 11:00am - 3:30pm<br />
-            Saturday Closed
+            Mon - Thu: 11:30 AM - 10:30 PM<br />
+            Fri - Sun: 11:30 AM - 11:30 PM<br />
+            Open All 7 Days
             <hr class="visible-xs" />
           </section>
           <section id="address" class="col-sm-4">
             <span>Address:</span><br />
             Clock Tower, Lake Town, Sreebhumi Road<br />
-            Kolkata, West Bengal
+            Kolkata - 700048, West Bengal
             <p>
-              * Freshly prepared halal Indian food with warm service and easy
-              delivery available for nearby areas.
+              * Freshly prepared halal Indian &amp; Kolkata Mughlai food with
+              home delivery across Lake Town, Salt Lake &amp; Dum Dum.
             </p>
             <hr class="visible-xs" />
           </section>
           <section id="testimonials" class="col-sm-4">
             <p>
-              "The best Indian halal restaurant I've been to! And that's saying
-              a lot, since I've been to many!"
+              "Best Kolkata Biryani and Chicken Chaap in Lake Town! Authentic
+              flavors and generous portions."
             </p>
             <p>
-              "Amazing food! Great service! Couldn't ask for more! I'll be back
-              again and again!"
+              "Amazing Mughlai dishes, warm hospitality, and quick delivery
+              every single time!"
             </p>
           </section>
         </div>
         <div class="text-center">
-          &copy; Copyright Al Karim Restaurant 2026 |
-          <a ui-sref="admin.auth">Admin</a>
+          &copy; Copyright Al Karim Restaurant Kolkata 2026 |
+          <span ng-if="$root.currentUser">
+            Signed in as <strong>{{$root.currentUser.name}}</strong> ({{$root.currentUser.role}})
+          </span>
         </div>
       </div>
     </footer>
@@ -180,31 +194,34 @@
     <script src="lib/angular-ui-router.min.js"></script>
 
     <!-- Main Restaurant Module -->
-    <script src="src/restaurant.module.js"></script>
+    <script src="src/restaurant.module.js?v=2"></script>
 
     <!-- Common Module -->
-    <script src="src/common/common.module.js?v=2"></script>
+    <script src="src/common/common.module.js?v=4"></script>
     <script src="src/common/loading/loading.component.js"></script>
     <script src="src/common/loading/loading.interceptor.js"></script>
-    <script src="src/common/menu.service.js?v=4"></script>
-    <script src="src/common/user-preferences.service.js"></script>
-    <script src="src/common/order.service.js?v=1"></script>
+    <script src="src/common/auth.interceptor.js?v=1"></script>
+    <script src="src/common/menu.service.js?v=6"></script>
+    <script src="src/common/user-preferences.service.js?v=2"></script>
+    <script src="src/common/auth.service.js?v=2"></script>
+    <script src="src/common/order.service.js?v=3"></script>
 
-    <!-- Public Module -->
+    <!-- Public Module & Login Gate -->
     <script src="src/public/public.module.js"></script>
-    <script src="src/public/public.routes.js?v=2"></script>
+    <script src="src/public/public.routes.js?v=3"></script>
+    <script src="src/auth/login.routes.js?v=1"></script>
+    <script src="src/auth/login.controller.js?v=2"></script>
     <script src="src/public/menu/menu.controller.js"></script>
-    <script src="src/public/menu-category/menu-category.component.js"></script>
+    <script src="src/public/menu-category/menu-category.component.js?v=2"></script>
     <script src="src/public/menu-items/menu-items.controller.js"></script>
-    <script src="src/public/menu-item/menu-item.component.js?v=2"></script>
-    <script src="src/public/order/order.controller.js?v=1"></script>
-    <script src="src/public/signup/signup.controller.js"></script>
+    <script src="src/public/menu-item/menu-item.component.js?v=3"></script>
+    <script src="src/public/order/order.controller.js?v=3"></script>
+    <script src="src/public/signup/signup.controller.js?v=2"></script>
     <script src="src/public/info/info.controller.js"></script>
 
     <!-- ADMIN SITE -->
     <script src="src/admin/admin.module.js"></script>
-    <script src="src/admin/admin.routes.js"></script>
-
-    <!--Application files -->
+    <script src="src/admin/admin.routes.js?v=3"></script>
+    <script src="src/admin/admin.controller.js?v=2"></script>
   </body>
 </html>

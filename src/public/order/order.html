@@ -32,7 +32,7 @@
               </p>
               <p>
                 <strong>Contact Phone:</strong>
-                {{orderCtrl.lastOrder.customer.phone || '821-035-900'}}
+                {{orderCtrl.lastOrder.customer.phone || '+91 82103 59000'}}
               </p>
             </div>
             <div class="col-sm-6 text-right-sm">
@@ -190,7 +190,7 @@
               type="text"
               id="custName"
               class="form-control"
-              placeholder="e.g. Rahul Sharma"
+              placeholder="e.g. Rahul Chatterjee"
               ng-model="orderCtrl.customer.name"
               required
             />
@@ -202,7 +202,7 @@
               type="tel"
               id="custPhone"
               class="form-control"
-              placeholder="e.g. 821-035-900"
+              placeholder="e.g. +91 98300 12345"
               ng-model="orderCtrl.customer.phone"
               required
             />
@@ -214,7 +214,7 @@
               id="custAddress"
               rows="2"
               class="form-control"
-              placeholder="House/Street, Clock Tower, Lake Town, Kolkata..."
+              placeholder="Flat/House No., Street, Lake Town, Kolkata - 700048"
               ng-model="orderCtrl.customer.address"
               required
             ></textarea>
@@ -255,14 +255,18 @@
               <span>{{orderCtrl.getTotalAmount() | currency:"₹"}}</span>
             </div>
 
+            <div class="alert alert-danger" style="margin-top: 15px;" ng-if="orderCtrl.orderError">
+              {{orderCtrl.orderError}}
+            </div>
+
             <div style="margin-top: 20px;">
               <button
                 type="submit"
                 class="btn btn-success btn-lg btn-block"
                 style="background-color: #114b3b; border-color: #114b3b; font-weight: bold;"
-                ng-disabled="orderForm.$invalid"
+                ng-disabled="orderForm.$invalid || orderCtrl.isPlacingOrder"
               >
-                Place Order ({{orderCtrl.getTotalAmount() | currency:"₹"}})
+                {{orderCtrl.isPlacingOrder ? 'Placing Order...' : 'Place Order'}} ({{orderCtrl.getTotalAmount() | currency:"₹"}})
               </button>
             </div>
           </div>

@@ -9,9 +9,8 @@
     controller: MenuCategoryController,
   });
 
-  MenuCategoryController.$inject = ["ApiPath"];
-  function MenuCategoryController(ApiPath) {
+  MenuCategoryController.$inject = [];
+  function MenuCategoryController() {
     var $ctrl = this;
-    $ctrl.basePath = ApiPath;
   }
 })();

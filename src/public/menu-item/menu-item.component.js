@@ -9,10 +9,9 @@
     controller: MenuItemController,
   });
 
-  MenuItemController.$inject = ["ApiPath", "OrderService"];
-  function MenuItemController(ApiPath, OrderService) {
+  MenuItemController.$inject = ["OrderService"];
+  function MenuItemController(OrderService) {
     var $ctrl = this;
-    $ctrl.basePath = ApiPath;
 
     $ctrl.getQuantity = function () {
       if (!$ctrl.menuItem) return 0;

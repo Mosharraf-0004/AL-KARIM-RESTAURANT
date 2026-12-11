@@ -1,0 +1,206 @@
+<div class="container admin-dashboard-container">
+  <div class="admin-header-bar">
+    <div>
+      <h2>
+        <span class="glyphicon glyphicon-cog"></span> Admin Dashboard — Al Karim
+        Restaurant
+      </h2>
+      <p class="text-muted">
+        Kolkata Branch (Clock Tower, Lake Town, Sreebhumi Road) &bull;
+        +91 82103 59000
+      </p>
+    </div>
+    <div>
+      <a ui-sref="public.menu" class="btn btn-success">
+        <span class="glyphicon glyphicon-cutlery"></span> View Live Menu
+      </a>
+      <button
+        type="button"
+        class="btn btn-default"
+        ng-click="adminCtrl.resetMenu()"
+      >
+        Reset Default Menu
+      </button>
+    </div>
+  </div>
+
+  <div class="alert alert-success" ng-if="adminCtrl.statusMessage">
+    <span class="glyphicon glyphicon-ok"></span> {{adminCtrl.statusMessage}}
+  </div>
+
+  <div class="row">
+    <!-- Add New Indian Dish -->
+    <div class="col-md-4">
+      <div class="order-card">
+        <h3 class="order-card-title">Add New Indian Dish</h3>
+        <form name="addDishForm" ng-submit="adminCtrl.addDish()" novalidate>
+          <div class="form-group">
+            <label for="dishCat">Category</label>
+            <select
+              id="dishCat"
+              class="form-control"
+              ng-model="adminCtrl.newDish.category"
+              ng-options="c.short_name as c.name for c in adminCtrl.categories"
+            ></select>
+          </div>
+          <div class="form-group">
+            <label for="dishName">Dish Name *</label>
+            <input
+              type="text"
+              id="dishName"
+              class="form-control"
+              placeholder="e.g. Chicken Korma"
+              ng-model="adminCtrl.newDish.name"
+              required
+            />
+          </div>
+          <div class="row">
+            <div class="col-xs-6">
+              <div class="form-group">
+                <label for="dishPrice">Price (₹) *</label>
+                <input
+                  type="number"
+                  id="dishPrice"
+                  class="form-control"
+                  placeholder="240"
+                  min="1"
+                  ng-model="adminCtrl.newDish.price_large"
+                  required
+                />
+              </div>
+            </div>
+            <div class="col-xs-6">
+              <div class="form-group">
+                <label for="dishPortion">Portion</label>
+                <select
+                  id="dishPortion"
+                  class="form-control"
+                  ng-model="adminCtrl.newDish.large_portion_name"
+                >
+                  <option value="Per Plate">Per Plate</option>
+                  <option value="Full Plate">Full Plate</option>
+                  <option value="Half Plate">Half Plate</option>
+                  <option value="Per Piece">Per Piece</option>
+                  <option value="Per Bowl">Per Bowl</option>
+                  <option value="Per Glass">Per Glass</option>
+                </select>
+              </div>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="dishDesc">Description</label>
+            <textarea
+              id="dishDesc"
+              rows="2"
+              class="form-control"
+              placeholder="Short description of the dish..."
+              ng-model="adminCtrl.newDish.description"
+            ></textarea>
+          </div>
+          <button
+            type="submit"
+            class="btn btn-success btn-block"
+            ng-disabled="addDishForm.$invalid"
+          >
+            <span class="glyphicon glyphicon-plus"></span> Add Dish to Menu
+          </button>
+        </form>
+      </div>
+
+      <!-- Recent Orders Summary -->
+      <div class="order-card">
+        <h3 class="order-card-title">
+          Recent Orders ({{adminCtrl.orders.length}})
+        </h3>
+        <p class="text-muted" ng-if="adminCtrl.orders.length === 0">
+          No customer orders placed yet.
+        </p>
+        <div
+          class="admin-order-item"
+          ng-repeat="order in adminCtrl.orders track by order.id"
+        >
+          <strong>#{{order.id}}</strong> &mdash;
+          {{order.customer.name || 'Guest'}}
+          <div class="small text-muted">
+            {{order.items.length}} dish(es) &bull;
+            <strong>{{order.total | currency:"₹":0}}</strong> &bull;
+            {{order.customer.phone}}
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Menu Inventory Table -->
+    <div class="col-md-8">
+      <div class="order-card">
+        <h3 class="order-card-title">
+          Indian Menu Management ({{adminCtrl.menuItems.length}} Dishes)
+        </h3>
+        <div class="table-responsive">
+          <table class="table table-striped table-hover admin-menu-table">
+            <thead>
+              <tr>
+                <th>Code</th>
+                <th>Dish</th>
+                <th>Portion</th>
+                <th>Price (₹)</th>
+                <th>Status</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr
+                ng-repeat="item in adminCtrl.menuItems track by item.short_name"
+              >
+                <td><span class="label label-default">{{item.short_name}}</span></td>
+                <td>
+                  <strong>{{item.name}}</strong>
+                </td>
+                <td>{{item.large_portion_name || 'Per Plate'}}</td>
+                <td style="width: 120px">
+                  <div class="input-group input-group-sm">
+                    <span class="input-group-addon">₹</span>
+                    <input
+                      type="number"
+                      class="form-control"
+                      ng-model="item.price_large"
+                      min="1"
+                    />
+                    <span class="input-group-btn">
+                      <button
+                        type="button"
+                        class="btn btn-default"
+                        ng-click="adminCtrl.updatePrice(item)"
+                        title="Save price"
+                      >
+                        Save
+                      </button>
+                    </span>
+                  </div>
+                </td>
+                <td>
+                  <span
+                    class="label"
+                    ng-class="item.available !== false ? 'label-success' : 'label-danger'"
+                  >
+                    {{item.available !== false ? 'Available' : 'Hidden'}}
+                  </span>
+                </td>
+                <td>
+                  <button
+                    type="button"
+                    class="btn btn-xs"
+                    ng-class="item.available !== false ? 'btn-warning' : 'btn-success'"
+                    ng-click="adminCtrl.toggleAvailability(item)"
+                  >
+                    {{item.available !== false ? 'Hide' : 'Show'}}
+                  </button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

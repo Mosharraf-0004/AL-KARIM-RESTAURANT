@@ -3,22 +3,37 @@
 
   angular.module("public").controller("OrderController", OrderController);
 
-  OrderController.$inject = ["OrderService", "UserPreferenceService"];
-  function OrderController(OrderService, UserPreferenceService) {
+  OrderController.$inject = [
+    "OrderService",
+    "UserPreferenceService",
+    "AuthService",
+  ];
+  function OrderController(OrderService, UserPreferenceService, AuthService) {
     var $ctrl = this;
 
     $ctrl.orderPlaced = false;
     $ctrl.lastOrder = null;
+    $ctrl.isPlacingOrder = false;
+    $ctrl.orderError = "";
 
-    // Prefill customer details if registered
-    var prefs = UserPreferenceService.getUserPreferences();
+    var currentUser = AuthService.getCurrentUser();
+
     $ctrl.customer = {
-      name: prefs ? (prefs.firstName + " " + prefs.lastName).trim() : "",
-      phone: prefs ? prefs.phone : "",
-      email: prefs ? prefs.email : "",
-      address: "Clock Tower, Lake Town, Sreebhumi Road, Kolkata, West Bengal",
+      name: currentUser ? currentUser.name : "",
+      phone: currentUser ? currentUser.phone : "",
+      email: currentUser ? currentUser.email : "",
+      address: "Clock Tower, Lake Town, Sreebhumi Road, Kolkata - 700048, West Bengal",
       notes: "",
     };
+
+    UserPreferenceService.getUserPreferences().then(function (prefs) {
+      if (prefs) {
+        var fullName = ((prefs.firstName || "") + " " + (prefs.lastName || "")).trim();
+        if (fullName && !$ctrl.customer.name) $ctrl.customer.name = fullName;
+        if (prefs.phone && !$ctrl.customer.phone) $ctrl.customer.phone = prefs.phone;
+        if (prefs.email && !$ctrl.customer.email) $ctrl.customer.email = prefs.email;
+      }
+    });
 
     $ctrl.getItems = function () {
       return OrderService.getItems();
@@ -49,22 +64,30 @@
     };
 
     $ctrl.placeOrder = function () {
-      if ($ctrl.getItems().length === 0) return;
+      if ($ctrl.getItems().length === 0 || $ctrl.isPlacingOrder) return;
+
+      $ctrl.orderError = "";
+      $ctrl.isPlacingOrder = true;
 
       var itemsSnapshot = angular.copy($ctrl.getItems());
-      var totalSnapshot = $ctrl.getTotalAmount();
-      var orderId = "AK-" + Math.floor(100000 + Math.random() * 900000);
 
-      $ctrl.lastOrder = {
-        id: orderId,
-        date: new Date(),
+      OrderService.recordPlacedOrder({
         customer: angular.copy($ctrl.customer),
         items: itemsSnapshot,
-        total: totalSnapshot,
-      };
-
-      $ctrl.orderPlaced = true;
-      OrderService.clearOrder();
+      })
+        .then(function (createdOrder) {
+          $ctrl.lastOrder = createdOrder;
+          $ctrl.orderPlaced = true;
+          OrderService.clearOrder();
+        })
+        .catch(function (err) {
+          $ctrl.orderError =
+            (err && err.data && err.data.message) ||
+            "Could not place order. Please try again.";
+        })
+        .finally(function () {
+          $ctrl.isPlacingOrder = false;
+        });
     };
 
     $ctrl.resetOrder = function () {
@@ -73,4 +96,3 @@
     };
   }
 })();
-

@@ -1,17 +1,26 @@
 # AL-KARIM-RESTAURANT
-This project is of MD MOSHARRAF ANSARI for his full stack development project two in Brainware University semester 5 course bachelor of computer application.hons
+Kolkata Indian & Mughlai Restaurant web application (AngularJS 1.5 + UI-Router frontend, Node.js + Express backend, MongoDB Atlas database).
 
-## Features & Updates
-- Halal certified restaurant menu
-- Removed all beef dishes and Egg Foo Young
-- Only items with verified food photos displayed
-- Updated address: Clock Tower, Lake Town, Sreebhumi Road, Kolkata, West Bengal
-- Updated phone number: 821-035-900
-- Enhanced typography and dark text contrast on light background
-- Includes admin module routing
+## Features
+- **First-Page Login Gate:** User Login (default) and Admin Login (side option) backed by JWT authentication and bcrypt password hashing.
+- **Authentic Indian Menu:** Kolkata Biryani & Pulao, Mughlai & Curries, Tandoor & Kebabs, Breads & Parathas, Kolkata Specials, and Desserts & Drinks stored in MongoDB Atlas with INR (₹) pricing.
+- **Kolkata Branch Details:** Clock Tower, Lake Town, Sreebhumi Road, Kolkata - 700048, West Bengal | `+91 82103 59000`.
+- **Admin Dashboard:** Manage Indian dish prices, availability, add new dishes, reset defaults, and view placed customer orders from MongoDB Atlas.
 
-## How to Run
-```bash
-npm run dev
-```
-Runs the live development server on `http://127.0.0.1:3000` with live reloading.
+## Demo Credentials (Auto-Seeded on Startup)
+- **User Login:** `user@alkarim.in` / `user123` (or register a new user account)
+- **Admin Login:** `admin@alkarim.in` / `admin123`
+
+## Setup & Run
+1. Copy `.env.example` to `.env` and add your MongoDB Atlas connection string:
+   ```bash
+   cp .env.example .env
+   ```
+   Set `MONGODB_URI` and `JWT_SECRET` inside `.env`.
+
+2. Install dependencies and start the server:
+   ```bash
+   npm install
+   npm start
+   ```
+   The server connects to MongoDB Atlas, seeds default categories/dishes/accounts if empty, and serves both the API (`/api/*`) and AngularJS frontend on `http://localhost:3000`.
