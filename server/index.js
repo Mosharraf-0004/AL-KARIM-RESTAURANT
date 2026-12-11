@@ -13,7 +13,7 @@ const preferencesRoutes = require("./routes/preferences.routes");
 
 const app = express();
 const PORT = Number(process.env.PORT) || 3000;
-const ROOT_DIR = path.resolve(__dirname, "..");
+const CLIENT_DIR = path.resolve(__dirname, "..", "client");
 
 app.use(cors());
 app.use(express.json());
@@ -34,21 +34,21 @@ app.use("/api", (_req, res) => {
   res.status(404).json({ message: "API endpoint not found." });
 });
 
-// Serve AngularJS 1.5 static frontend assets explicitly
-app.use("/src", express.static(path.join(ROOT_DIR, "src")));
-app.use("/css", express.static(path.join(ROOT_DIR, "css")));
-app.use("/images", express.static(path.join(ROOT_DIR, "images")));
-app.use("/lib", express.static(path.join(ROOT_DIR, "lib")));
-app.use("/fonts", express.static(path.join(ROOT_DIR, "fonts")));
+// Serve AngularJS 1.5 static frontend assets explicitly from client/
+app.use("/src", express.static(path.join(CLIENT_DIR, "src")));
+app.use("/css", express.static(path.join(CLIENT_DIR, "css")));
+app.use("/images", express.static(path.join(CLIENT_DIR, "images")));
+app.use("/lib", express.static(path.join(CLIENT_DIR, "lib")));
+app.use("/fonts", express.static(path.join(CLIENT_DIR, "fonts")));
 
 app.get("/", (_req, res) => {
-  res.sendFile(path.join(ROOT_DIR, "index.html"));
+  res.sendFile(path.join(CLIENT_DIR, "index.html"));
 });
 
 // Fallback to index.html for browser navigation
 app.use((req, res, next) => {
   if (req.method === "GET" && req.accepts("html")) {
-    return res.sendFile(path.join(ROOT_DIR, "index.html"));
+    return res.sendFile(path.join(CLIENT_DIR, "index.html"));
   }
   return next();
 });

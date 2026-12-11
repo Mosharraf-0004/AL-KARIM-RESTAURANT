@@ -11,6 +11,10 @@ Kolkata Indian & Mughlai Restaurant web application (AngularJS 1.5 + UI-Router f
 - **User Login:** `user@alkarim.in` / `user123` (or register a new user account)
 - **Admin Login:** `admin@alkarim.in` / `admin123`
 
+## Project Structure
+- `client/` — AngularJS 1.5 + UI-Router frontend (`index.html`, `src/`, `css/`, `images/`, `lib/`, `fonts/`)
+- `server/` — Node.js + Express backend & MongoDB Atlas database layer (`index.js`, `config/`, `models/`, `routes/`, `middleware/`, `seed/`)
+
 ## Setup & Run
 1. Copy `.env.example` to `.env` and add your MongoDB Atlas connection string:
    ```bash
